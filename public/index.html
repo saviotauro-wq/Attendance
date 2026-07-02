@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Attendance App</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="page">
+  <h1>Attendance</h1>
+  <p class="subtitle">Sign in to clock in and out.</p>
+
+  <div class="tabs">
+    <button id="tabLogin" class="active">Log in</button>
+    <button id="tabRegister">Register</button>
+  </div>
+
+  <div class="card" id="loginCard">
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" autocomplete="username" />
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" />
+    <button class="primary" id="loginBtn">Log in</button>
+    <div class="error" id="loginError"></div>
+  </div>
+
+  <div class="card" id="registerCard" style="display: none;">
+    <label for="regName">Name</label>
+    <input id="regName" type="text" autocomplete="name" />
+    <label for="regEmail">Email</label>
+    <input id="regEmail" type="email" autocomplete="username" />
+    <label for="regPassword">Password</label>
+    <input id="regPassword" type="password" autocomplete="new-password" />
+    <p class="muted">New accounts are created as employees. Ask an admin for elevated access.</p>
+    <button class="primary" id="registerBtn">Create account</button>
+    <div class="error" id="registerError"></div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

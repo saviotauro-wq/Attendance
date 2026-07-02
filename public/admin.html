@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin - Attendance</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="page wide">
+  <div class="topbar">
+    <div>
+      <h1>Admin dashboard</h1>
+      <p class="subtitle" style="margin:0">All employee attendance</p>
+    </div>
+    <button class="link-button" id="logoutBtn">Log out</button>
+  </div>
+
+  <div class="card">
+    <div class="filter-row">
+      <div>
+        <label for="userFilter">Employee</label>
+        <select id="userFilter">
+          <option value="">All employees</option>
+        </select>
+      </div>
+      <div>
+        <label for="fromFilter">From</label>
+        <input type="date" id="fromFilter" />
+      </div>
+      <div>
+        <label for="toFilter">To</label>
+        <input type="date" id="toFilter" />
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button class="secondary" id="clearFiltersBtn">Clear filters</button>
+      <a id="exportLink" href="/api/admin/attendance/export">
+        <button class="primary" id="exportBtn">Export CSV</button>
+      </a>
+    </div>
+    <div class="error" id="filterError"></div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table id="attendanceTable">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Start</th>
+            <th>Start location</th>
+            <th>End</th>
+            <th>End location</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editModal" style="display:none;">
+  <div class="modal card">
+    <strong>Edit attendance record</strong>
+
+    <label for="editClockInTime">Start time</label>
+    <input type="datetime-local" id="editClockInTime" />
+    <label for="editClockInAddress">Start location</label>
+    <input type="text" id="editClockInAddress" />
+
+    <label for="editClockOutTime">End time</label>
+    <input type="datetime-local" id="editClockOutTime" />
+    <label for="editClockOutAddress">End location</label>
+    <input type="text" id="editClockOutAddress" />
+
+    <div class="error" id="editError"></div>
+
+    <div class="modal-actions">
+      <button class="secondary" id="cancelEditBtn">Cancel</button>
+      <button class="primary" id="saveEditBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

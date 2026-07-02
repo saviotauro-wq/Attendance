@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Attendance</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div>
+      <h1 id="greeting">Hi</h1>
+      <p class="subtitle" style="margin:0">Track your work day</p>
+    </div>
+    <button class="link-button" id="logoutBtn">Log out</button>
+  </div>
+
+  <div class="card">
+    <div class="status-line">
+      <strong>Status</strong>
+      <span class="badge out" id="statusBadge">Clocked out</span>
+    </div>
+    <div class="muted" id="statusDetail"></div>
+    <button class="primary" id="clockInBtn">Clock in</button>
+    <button class="danger" id="clockOutBtn" style="display:none;">Clock out</button>
+    <div class="error" id="actionError"></div>
+  </div>
+
+  <div class="card">
+    <strong>History</strong>
+    <div class="filter-row" style="grid-template-columns: 1fr 1fr; margin-top: 12px;">
+      <div>
+        <label for="fromFilter">From</label>
+        <input type="date" id="fromFilter" />
+      </div>
+      <div>
+        <label for="toFilter">To</label>
+        <input type="date" id="toFilter" />
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button class="secondary" id="clearFiltersBtn">Clear filters</button>
+      <a id="exportLink" href="/api/attendance/me/export">
+        <button class="primary" id="exportBtn">Export CSV</button>
+      </a>
+    </div>
+    <div class="table-wrap">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Start</th>
+            <th>Start location</th>
+            <th>End</th>
+            <th>End location</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/geolocation.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
