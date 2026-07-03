@@ -1,32 +1,20 @@
 const path = require('node:path');
-const crypto = require('node:crypto');
 require('dotenv').config();
-const bcrypt = require('bcryptjs');
 const { createDb } = require('../server/db');
-const { createUsersRepo } = require('../server/models/users');
+const { ensureAdminSeeded } = require('../server/seedAdmin');
 
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'attendance.db');
-const isProduction = process.env.NODE_ENV === 'production';
-
-const ADMIN_NAME = process.env.SEED_ADMIN_NAME || 'Admin';
-const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'admin@example.com';
-const ADMIN_PASSWORD =
-  process.env.SEED_ADMIN_PASSWORD || (isProduction ? crypto.randomBytes(12).toString('base64url') : 'admin123');
 
 async function main() {
   const db = createDb(DB_PATH);
-  const usersRepo = createUsersRepo(db);
+  const result = await ensureAdminSeeded(db);
 
-  const existing = usersRepo.findByEmail(ADMIN_EMAIL);
-  if (existing) {
-    console.log(`Admin account already exists: ${ADMIN_EMAIL}`);
+  if (!result.created) {
+    console.log(`Admin account already exists: ${result.email}`);
     return;
   }
 
-  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
-  usersRepo.create({ name: ADMIN_NAME, email: ADMIN_EMAIL, passwordHash, role: 'admin' });
-
-  console.log(`Created admin account: ${ADMIN_EMAIL} / ${ADMIN_PASSWORD}`);
+  console.log(`Created admin account: ${result.email} / ${result.password}`);
   console.log('Change this password after first login.');
 }
 
